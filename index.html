@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLUAP Compliance - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1 class="logo">FLUAP</h1>
+            <h2 class="module-name">Compliance</h2>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#" class="nav-link active" data-page="dashboard">
+                <span class="icon">📊</span> Dashboard
+            </a></li>
+            <li><a href="#" class="nav-link" data-page="rules">
+                <span class="icon">📋</span> Regras
+            </a></li>
+            <li><a href="#" class="nav-link" data-page="violations">
+                <span class="icon">⚠️</span> Violations Center
+            </a></li>
+            <li><a href="#" class="nav-link" data-page="versioning">
+                <span class="icon">🔄</span> Versionamento
+            </a></li>
+            <li><a href="#" class="nav-link" data-page="reports">
+                <span class="icon">📈</span> Relatórios
+            </a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Page -->
+        <div id="dashboard" class="page active">
+            <header class="page-header">
+                <h1>Dashboard de Compliance</h1>
+                <div class="header-actions">
+                    <span class="status-badge status-active">Sistema Ativo</span>
+                </div>
+            </header>
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-box">
+                    <div class="kpi-icon">⚠️</div>
+                    <div class="kpi-content">
+                        <h3>Violations</h3>
+                        <p class="kpi-value">127</p>
+                        <span class="kpi-change positive">+12% este mês</span>
+                    </div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-icon">📋</div>
+                    <div class="kpi-content">
+                        <h3>Regras Ativas</h3>
+                        <p class="kpi-value">45</p>
+                        <span class="kpi-change">3 novas esta semana</span>
+                    </div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-icon">👥</div>
+                    <div class="kpi-content">
+                        <h3>Usuários Impactados</h3>
+                        <p class="kpi-value">89</p>
+                        <span class="kpi-change negative">-5% este mês</span>
+                    </div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-icon">✅</div>
+                    <div class="kpi-content">
+                        <h3>Conformidade</h3>
+                        <p class="kpi-value">94%</p>
+                        <span class="kpi-change positive">+2% este mês</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts and Alerts Section -->
+            <div class="dashboard-grid">
+                <!-- Violations Chart -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Gráfico de Violações por Período</h2>
+                        <select class="period-selector">
+                            <option>Últimos 7 dias</option>
+                            <option>Últimos 30 dias</option>
+                            <option>Últimos 90 dias</option>
+                        </select>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="violationsChart" class="chart-canvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- Active Alerts -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Alertas Ativos</h2>
+                        <span class="badge badge-danger">5</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert-list">
+                            <div class="alert-item alert-high">
+                                <div class="alert-icon">🔴</div>
+                                <div class="alert-content">
+                                    <h4>Violation Crítica - Acesso Não Autorizado</h4>
+                                    <p>Usuário: João Silva | Regra: Acesso Paciente | Há 2 horas</p>
+                                </div>
+                            </div>
+                            <div class="alert-item alert-medium">
+                                <div class="alert-icon">🟡</div>
+                                <div class="alert-content">
+                                    <h4>Múltiplas Violations - Módulo Convites</h4>
+                                    <p>5 violations detectadas nas últimas 4 horas</p>
+                                </div>
+                            </div>
+                            <div class="alert-item alert-low">
+                                <div class="alert-icon">🟢</div>
+                                <div class="alert-content">
+                                    <h4>Regra Atualizada</h4>
+                                    <p>Regra "Acesso Restrito" foi modificada</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ranking Section -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Ranking de Regras Mais Acionadas</h2>
+                </div>
+                <div class="card-body">
+                    <div class="ranking-list">
+                        <div class="ranking-item">
+                            <span class="ranking-number">1</span>
+                            <div class="ranking-content">
+                                <h4>Acesso Restrito a Dados Sensíveis</h4>
+                                <p>Módulo: Acesso Paciente | 45 violations</p>
+                            </div>
+                            <span class="ranking-badge">45</span>
+                        </div>
+                        <div class="ranking-item">
+                            <span class="ranking-number">2</span>
+                            <div class="ranking-content">
+                                <h4>Horário de Trabalho - Região SP</h4>
+                                <p>Módulo: Visitas | 32 violations</p>
+                            </div>
+                            <span class="ranking-badge">32</span>
+                        </div>
+                        <div class="ranking-item">
+                            <span class="ranking-number">3</span>
+                            <div class="ranking-content">
+                                <h4>Convites Externos Bloqueados</h4>
+                                <p>Módulo: Convites | 28 violations</p>
+                            </div>
+                            <span class="ranking-badge">28</span>
+                        </div>
+                        <div class="ranking-item">
+                            <span class="ranking-number">4</span>
+                            <div class="ranking-content">
+                                <h4>Exportação de Dados - Função Admin</h4>
+                                <p>Módulo: Exportação | 15 violations</p>
+                            </div>
+                            <span class="ranking-badge">15</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compliance Status -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Status de Conformidade da Instituição</h2>
+                </div>
+                <div class="card-body">
+                    <div class="compliance-status">
+                        <div class="compliance-meter">
+                            <div class="meter-circle">
+                                <svg class="progress-ring" width="200" height="200">
+                                    <circle class="progress-ring-circle" cx="100" cy="100" r="90" />
+                                </svg>
+                                <div class="meter-value">94%</div>
+                            </div>
+                        </div>
+                        <div class="compliance-details">
+                            <div class="compliance-item">
+                                <span class="compliance-label">Conformidade Geral</span>
+                                <div class="compliance-bar">
+                                    <div class="compliance-fill" style="width: 94%"></div>
+                                </div>
+                                <span class="compliance-percent">94%</span>
+                            </div>
+                            <div class="compliance-item">
+                                <span class="compliance-label">Regras Ativas</span>
+                                <div class="compliance-bar">
+                                    <div class="compliance-fill" style="width: 100%"></div>
+                                </div>
+                                <span class="compliance-percent">100%</span>
+                            </div>
+                            <div class="compliance-item">
+                                <span class="compliance-label">Resolução de Violations</span>
+                                <div class="compliance-bar">
+                                    <div class="compliance-fill" style="width: 87%"></div>
+                                </div>
+                                <span class="compliance-percent">87%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rules List Page -->
+        <div id="rules" class="page">
+            <header class="page-header">
+                <h1>Lista de Regras</h1>
+                <button class="btn btn-primary" onclick="showPage('create-rule')">
+                    <span>+</span> Criar Regra
+                </button>
+            </header>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="search-box">
+                        <input type="text" placeholder="Buscar regra..." class="search-input">
+                    </div>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active">Todas</button>
+                        <button class="filter-btn">Ativas</button>
+                        <button class="filter-btn">Inativas</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nome da Regra</th>
+                                <th>Escopo</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <strong>Acesso Restrito a Dados Sensíveis</strong>
+                                    <p class="table-subtitle">Bloqueia acesso a dados sensíveis fora do horário comercial</p>
+                                </td>
+                                <td>
+                                    <span class="scope-badge">Função: Admin</span>
+                                    <span class="scope-badge">Módulo: Acesso Paciente</span>
+                                    <span class="scope-badge">Região: SP</span>
+                                </td>
+                                <td><span class="status-badge status-active">Ativo</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon" title="Editar">✏️</button>
+                                        <button class="btn-icon" title="Versionamento">🔄</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Horário de Trabalho - Região SP</strong>
+                                    <p class="table-subtitle">Restringe ações durante horário não comercial</p>
+                                </td>
+                                <td>
+                                    <span class="scope-badge">Função: Todos</span>
+                                    <span class="scope-badge">Módulo: Visitas</span>
+                                    <span class="scope-badge">Região: SP</span>
+                                </td>
+                                <td><span class="status-badge status-active">Ativo</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon" title="Editar">✏️</button>
+                                        <button class="btn-icon" title="Versionamento">🔄</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Convites Externos Bloqueados</strong>
+                                    <p class="table-subtitle">Bloqueia criação de convites para domínios externos</p>
+                                </td>
+                                <td>
+                                    <span class="scope-badge">Função: Usuário</span>
+                                    <span class="scope-badge">Módulo: Convites</span>
+                                    <span class="scope-badge">Região: Todas</span>
+                                </td>
+                                <td><span class="status-badge status-active">Ativo</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon" title="Editar">✏️</button>
+                                        <button class="btn-icon" title="Versionamento">🔄</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Exportação de Dados - Função Admin</strong>
+                                    <p class="table-subtitle">Permite exportação apenas para administradores</p>
+                                </td>
+                                <td>
+                                    <span class="scope-badge">Função: Admin</span>
+                                    <span class="scope-badge">Módulo: Exportação</span>
+                                    <span class="scope-badge">Região: Todas</span>
+                                </td>
+                                <td><span class="status-badge status-inactive">Inativo</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon" title="Editar">✏️</button>
+                                        <button class="btn-icon" title="Versionamento">🔄</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create/Edit Rule Page -->
+        <div id="create-rule" class="page">
+            <header class="page-header">
+                <h1>Criar Regra</h1>
+                <button class="btn btn-secondary" onclick="showPage('rules')">← Voltar</button>
+            </header>
+
+            <div class="card">
+                <div class="card-body">
+                    <form class="rule-form">
+                        <div class="form-group">
+                            <label for="rule-name">Nome da Regra *</label>
+                            <input type="text" id="rule-name" class="form-input" placeholder="Ex: Acesso Restrito a Dados Sensíveis" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rule-description">Descrição</label>
+                            <textarea id="rule-description" class="form-input" rows="3" placeholder="Descreva o propósito desta regra..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Tipo de Ação *</label>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="action-type" value="allowed" checked>
+                                    <span class="radio-label">
+                                        <strong>Ação Permitida</strong>
+                                        <p>Permite a execução da ação quando as condições forem atendidas</p>
+                                    </span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="action-type" value="blocked">
+                                    <span class="radio-label">
+                                        <strong>Ação Proibida</strong>
+                                        <p>Bloqueia a execução da ação quando as condições forem atendidas</p>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Condições</h3>
+                            
+                            <div class="form-group">
+                                <label for="rule-function">Função *</label>
+                                <select id="rule-function" class="form-input" required>
+                                    <option value="">Selecione uma função</option>
+                                    <option value="admin">Administrador</option>
+                                    <option value="user">Usuário</option>
+                                    <option value="viewer">Visualizador</option>
+                                    <option value="all">Todas</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="rule-country">País/Estado</label>
+                                <select id="rule-country" class="form-input">
+                                    <option value="">Todos</option>
+                                    <option value="BR">Brasil</option>
+                                    <option value="US">Estados Unidos</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="rule-state">Estado (se aplicável)</label>
+                                <select id="rule-state" class="form-input">
+                                    <option value="">Todos</option>
+                                    <option value="SP">São Paulo</option>
+                                    <option value="RJ">Rio de Janeiro</option>
+                                    <option value="MG">Minas Gerais</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="rule-module">Módulo *</label>
+                                <select id="rule-module" class="form-input" required>
+                                    <option value="">Selecione um módulo</option>
+                                    <option value="convites">Convites</option>
+                                    <option value="visitas">Visitas</option>
+                                    <option value="acesso-paciente">Acesso Paciente</option>
+                                    <option value="exportacao">Exportação</option>
+                                    <option value="relatorios">Relatórios</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="rule-hours">Horários Permitidos (Opcional)</label>
+                                <div class="time-range">
+                                    <input type="time" id="rule-hours-start" class="form-input" placeholder="Início">
+                                    <span>até</span>
+                                    <input type="time" id="rule-hours-end" class="form-input" placeholder="Fim">
+                                </div>
+                                <p class="form-help">Deixe em branco para permitir em qualquer horário</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="switch-label">
+                                <input type="checkbox" class="switch-input" checked>
+                                <span class="switch-slider"></span>
+                                <span class="switch-text">Regra Ativa</span>
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="showPage('rules')">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">Salvar Regra</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Violations Center Page -->
+        <div id="violations" class="page">
+            <header class="page-header">
+                <h1>Violations Center</h1>
+                <button class="btn btn-secondary">
+                    <span>📥</span> Exportar
+                </button>
+            </header>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="filters-row">
+                        <div class="filter-group">
+                            <label>Usuário</label>
+                            <select class="form-input filter-input">
+                                <option value="">Todos os usuários</option>
+                                <option value="1">João Silva</option>
+                                <option value="2">Maria Santos</option>
+                                <option value="3">Pedro Costa</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Regra</label>
+                            <select class="form-input filter-input">
+                                <option value="">Todas as regras</option>
+                                <option value="1">Acesso Restrito a Dados Sensíveis</option>
+                                <option value="2">Horário de Trabalho - Região SP</option>
+                                <option value="3">Convites Externos Bloqueados</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>App</label>
+                            <select class="form-input filter-input">
+                                <option value="">Todos os apps</option>
+                                <option value="web">Web App</option>
+                                <option value="mobile">Mobile App</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Período</label>
+                            <input type="date" class="form-input filter-input">
+                        </div>
+                        <button class="btn btn-primary">Aplicar Filtros</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="violations-list">
+                        <div class="violation-card violation-high">
+                            <div class="violation-header">
+                                <div class="violation-icon">🔴</div>
+                                <div class="violation-info">
+                                    <h3>Acesso Não Autorizado</h3>
+                                    <p class="violation-meta">Há 2 horas | ID: #V-2024-001</p>
+                                </div>
+                                <span class="violation-badge badge-danger">Crítica</span>
+                            </div>
+                            <div class="violation-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Usuário:</span>
+                                    <span class="detail-value">João Silva (joao.silva@example.com)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Regra:</span>
+                                    <span class="detail-value">Acesso Restrito a Dados Sensíveis</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Módulo:</span>
+                                    <span class="detail-value">Acesso Paciente</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Ação Bloqueada:</span>
+                                    <span class="detail-value">Visualização de prontuário médico</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">App:</span>
+                                    <span class="detail-value">Web App</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">IP:</span>
+                                    <span class="detail-value">192.168.1.100</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="violation-card violation-medium">
+                            <div class="violation-header">
+                                <div class="violation-icon">🟡</div>
+                                <div class="violation-info">
+                                    <h3>Horário Não Permitido</h3>
+                                    <p class="violation-meta">Há 5 horas | ID: #V-2024-002</p>
+                                </div>
+                                <span class="violation-badge badge-warning">Média</span>
+                            </div>
+                            <div class="violation-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Usuário:</span>
+                                    <span class="detail-value">Maria Santos (maria.santos@example.com)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Regra:</span>
+                                    <span class="detail-value">Horário de Trabalho - Região SP</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Módulo:</span>
+                                    <span class="detail-value">Visitas</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Ação Bloqueada:</span>
+                                    <span class="detail-value">Criação de visita às 22:30</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">App:</span>
+                                    <span class="detail-value">Mobile App</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="violation-card violation-low">
+                            <div class="violation-header">
+                                <div class="violation-icon">🟢</div>
+                                <div class="violation-info">
+                                    <h3>Convite Externo Tentado</h3>
+                                    <p class="violation-meta">Há 1 dia | ID: #V-2024-003</p>
+                                </div>
+                                <span class="violation-badge badge-info">Baixa</span>
+                            </div>
+                            <div class="violation-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Usuário:</span>
+                                    <span class="detail-value">Pedro Costa (pedro.costa@example.com)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Regra:</span>
+                                    <span class="detail-value">Convites Externos Bloqueados</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Módulo:</span>
+                                    <span class="detail-value">Convites</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Ação Bloqueada:</span>
+                                    <span class="detail-value">Criação de convite para domínio externo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Versioning Page -->
+        <div id="versioning" class="page">
+            <header class="page-header">
+                <h1>Versionamento de Políticas</h1>
+            </header>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Histórico de Alterações</h2>
+                    <select class="form-input" style="width: auto;">
+                        <option>Todas as regras</option>
+                        <option>Acesso Restrito a Dados Sensíveis</option>
+                        <option>Horário de Trabalho - Região SP</option>
+                    </select>
+                </div>
+                <div class="card-body">
+                    <div class="versions-list">
+                        <div class="version-card">
+                            <div class="version-header">
+                                <div class="version-info">
+                                    <h3>Versão 3.2</h3>
+                                    <p class="version-meta">Acesso Restrito a Dados Sensíveis</p>
+                                    <p class="version-date">Atualizado em 15/01/2024 às 14:30 por Ana Paula</p>
+                                </div>
+                                <span class="version-badge version-current">Versão Atual</span>
+                            </div>
+                            <div class="version-changes">
+                                <h4>Alterações:</h4>
+                                <ul>
+                                    <li>Adicionado horário permitido: 08:00 - 18:00</li>
+                                    <li>Incluída região SP no escopo</li>
+                                    <li>Atualizada descrição da regra</li>
+                                </ul>
+                            </div>
+                            <div class="version-actions">
+                                <button class="btn btn-secondary btn-sm">Comparar Versões</button>
+                            </div>
+                        </div>
+
+                        <div class="version-card">
+                            <div class="version-header">
+                                <div class="version-info">
+                                    <h3>Versão 3.1</h3>
+                                    <p class="version-meta">Acesso Restrito a Dados Sensíveis</p>
+                                    <p class="version-date">Atualizado em 10/01/2024 às 09:15 por João Silva</p>
+                                </div>
+                                <span class="version-badge">Versão Anterior</span>
+                            </div>
+                            <div class="version-changes">
+                                <h4>Alterações:</h4>
+                                <ul>
+                                    <li>Removida restrição de horário</li>
+                                    <li>Adicionada função Admin ao escopo</li>
+                                </ul>
+                            </div>
+                            <div class="version-actions">
+                                <button class="btn btn-secondary btn-sm">Comparar Versões</button>
+                                <button class="btn btn-primary btn-sm">Restaurar Versão</button>
+                            </div>
+                        </div>
+
+                        <div class="version-card">
+                            <div class="version-header">
+                                <div class="version-info">
+                                    <h3>Versão 3.0</h3>
+                                    <p class="version-meta">Acesso Restrito a Dados Sensíveis</p>
+                                    <p class="version-date">Criado em 05/01/2024 às 11:00 por Maria Santos</p>
+                                </div>
+                                <span class="version-badge">Versão Anterior</span>
+                            </div>
+                            <div class="version-changes">
+                                <h4>Alterações:</h4>
+                                <ul>
+                                    <li>Versão inicial da regra</li>
+                                    <li>Configurado bloqueio de acesso a dados sensíveis</li>
+                                </ul>
+                            </div>
+                            <div class="version-actions">
+                                <button class="btn btn-secondary btn-sm">Comparar Versões</button>
+                                <button class="btn btn-primary btn-sm">Restaurar Versão</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compare Versions Modal (hidden by default) -->
+            <div class="card" style="margin-top: 24px;">
+                <div class="card-header">
+                    <h2>Comparar Versões</h2>
+                </div>
+                <div class="card-body">
+                    <div class="compare-versions">
+                        <div class="compare-column">
+                            <h3>Versão 3.2 (Atual)</h3>
+                            <div class="compare-content">
+                                <div class="compare-item changed">
+                                    <strong>Horário Permitido:</strong> 08:00 - 18:00
+                                </div>
+                                <div class="compare-item changed">
+                                    <strong>Região:</strong> SP
+                                </div>
+                                <div class="compare-item">
+                                    <strong>Função:</strong> Admin
+                                </div>
+                                <div class="compare-item">
+                                    <strong>Módulo:</strong> Acesso Paciente
+                                </div>
+                            </div>
+                        </div>
+                        <div class="compare-column">
+                            <h3>Versão 3.1</h3>
+                            <div class="compare-content">
+                                <div class="compare-item changed">
+                                    <strong>Horário Permitido:</strong> Sem restrição
+                                </div>
+                                <div class="compare-item changed">
+                                    <strong>Região:</strong> Todas
+                                </div>
+                                <div class="compare-item">
+                                    <strong>Função:</strong> Admin
+                                </div>
+                                <div class="compare-item">
+                                    <strong>Módulo:</strong> Acesso Paciente
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Page -->
+        <div id="reports" class="page">
+            <header class="page-header">
+                <h1>Relatórios</h1>
+            </header>
+
+            <div class="card">
+                <div class="card-body">
+                    <form class="report-form">
+                        <div class="form-group">
+                            <label for="report-period">Selecionar Período *</label>
+                            <div class="period-selector-group">
+                                <input type="date" id="report-start-date" class="form-input" required>
+                                <span>até</span>
+                                <input type="date" id="report-end-date" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="report-type">Tipo de Relatório *</label>
+                            <select id="report-type" class="form-input" required>
+                                <option value="">Selecione o tipo</option>
+                                <option value="violations">Violations</option>
+                                <option value="rules">Regras</option>
+                                <option value="users">Usuários</option>
+                                <option value="compliance">Conformidade Geral</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Formato de Exportação *</label>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="export-format" value="pdf" checked>
+                                    <span class="radio-label">
+                                        <strong>PDF</strong>
+                                        <p>Documento formatado para impressão</p>
+                                    </span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="export-format" value="csv">
+                                    <span class="radio-label">
+                                        <strong>CSV</strong>
+                                        <p>Planilha para análise de dados</p>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <span>📥</span> Gerar e Exportar Relatório
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 24px;">
+                <div class="card-header">
+                    <h2>Relatórios Recentes</h2>
+                </div>
+                <div class="card-body">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Data de Geração</th>
+                                <th>Tipo</th>
+                                <th>Período</th>
+                                <th>Formato</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>15/01/2024 14:30</td>
+                                <td>Violations</td>
+                                <td>01/01/2024 - 15/01/2024</td>
+                                <td>PDF</td>
+                                <td>
+                                    <button class="btn btn-secondary btn-sm">📥 Download</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>10/01/2024 09:15</td>
+                                <td>Conformidade Geral</td>
+                                <td>01/12/2023 - 31/12/2023</td>
+                                <td>CSV</td>
+                                <td>
+                                    <button class="btn btn-secondary btn-sm">📥 Download</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>05/01/2024 11:00</td>
+                                <td>Regras</td>
+                                <td>01/01/2024 - 05/01/2024</td>
+                                <td>PDF</td>
+                                <td>
+                                    <button class="btn btn-secondary btn-sm">📥 Download</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
